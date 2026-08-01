@@ -1,0 +1,208 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.landing-page {
+  background:
+    linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(99, 102, 241, 0.1) 50%, rgba(139, 92, 246, 0.1) 100%),
+    linear-gradient(rgba(5, 27, 46, 0.6), rgba(8, 23, 48, 0.6)),
+    url("/src/assets/transport.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: #f3f7fc;
+  position: relative;
+  overflow-x: hidden;
+  animation: landingBgShift 25s ease-in-out infinite;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* optional direct farm truck photo replacement */
+.landing-page.custom-photo {
+  background:
+    linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(99, 102, 241, 0.1) 50%, rgba(139, 92, 246, 0.1) 100%),
+    linear-gradient(rgba(5, 27, 46, 0.6), rgba(8, 23, 48, 0.6)),
+    url("https://images.unsplash.com/photo-1523454827166-002c43da9eb4?auto=format&fit=crop&w=1920&q=80");
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-attachment: fixed, fixed, fixed;
+ 
+}
+
+.landing-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(6, 182, 212, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+  z-index: 1;
+  animation: landingOverlayPulse 20s ease-in-out infinite alternate;
+}
+
+.landing-page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 40% 90%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100px 100px, 150px 150px, 200px 200px;
+  background-position: 0 0, 50px 50px, 100px 100px;
+  opacity: 0.3;
+  z-index: 1;
+  animation: particleDrift 30s linear infinite;
+}
+
+@keyframes landingBgShift {
+  0%, 100% {
+    background-position: center, center, center;
+    filter: brightness(1) contrast(1);
+  }
+  25% {
+    background-position: 20% 20%, 20% 20%, 20% 20%;
+    filter: brightness(1.05) contrast(1.02);
+  }
+  50% {
+    background-position: 80% 80%, 80% 80%, 80% 80%;
+    filter: brightness(0.95) contrast(0.98);
+  }
+  75% {
+    background-position: 60% 40%, 60% 40%, 60% 40%;
+    filter: brightness(1.02) contrast(1.01);
+  }
+}
+
+@keyframes landingOverlayPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+
+@keyframes particleDrift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  33% {
+    transform: translateX(-20px) translateY(-10px);
+  }
+  66% {
+    transform: translateX(15px) translateY(-20px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.landing-page .landing-content {
+  position: relative;
+  z-index: 2;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+  color: #fdfdfd;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #56ccf2, #2f80ed);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+#live-map {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.form-control,
+.form-select {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fdfdfd;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(79, 134, 247, 0.35);
+  border-color: #5f95f3;
+}
+
+.alert {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  color: #1c1f2b;
+}
+

@@ -1,0 +1,23 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+
+// ✅ VERY IMPORTANT: exact file name
+const contactRoutes = require("./routes/contactRoutes.js");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/api/contacts", contactRoutes);
+
+
+mongoose
+  .connect("mongodb://127.0.0.1:27017/smartcontact")
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
+
+app.use("/api/contacts", contactRoutes);
+
+app.listen(5000, () => console.log("Server running on port 5000"));
